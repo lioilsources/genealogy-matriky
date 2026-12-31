@@ -17,7 +17,7 @@ OUTFLAG    := $(if $(strip $(OUT)),--out "$(strip $(OUT))",)
 SCHEMAFLAG := $(if $(strip $(SCHEMA)),--schema "$(strip $(SCHEMA))",)
 SPLITFLAG  := $(if $(strip $(SPLIT)),--split $(strip $(SPLIT)),)
 
-BASEURL  ?= http://192.168.88.66:8080
+BASEURL  ?= http://$(or $(SPARK_HOST),localhost):8080
 MODEL    ?= ocr
 DELAY    ?= 1500ms
 TIMEOUT  ?= 180s
