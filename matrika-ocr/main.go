@@ -75,6 +75,16 @@ type Record struct {
 	TS               string `json:"ts"`
 }
 
+// defaultBaseURL is the OCR gateway on the LAN; the host comes from SPARK_HOST
+// because this repo is public.
+func defaultBaseURL() string {
+	host := os.Getenv("SPARK_HOST")
+	if host == "" {
+		host = "localhost"
+	}
+	return "http://" + host + ":8080"
+}
+
 func main() {
 	opt := parseFlags()
 
@@ -93,7 +103,7 @@ func parseFlags() options {
 	fs.StringVar(&opt.schemaPath, "schema", "", "cesta ke schématu (structured; jinak dle meta.typ)")
 	fs.BoolVar(&opt.keepRaw, "keep-raw", true, "ukládat surovou odpověď modelu (structured)")
 	fs.StringVar(&opt.split, "split", "", "rozdělení skenu: \"\" = celý | lr = levá+pravá půlka zvlášť (dvojstrana)")
-	fs.StringVar(&opt.baseURL, "base-url", "http://192.168.88.66:8080", "base URL OCR gateway")
+	fs.StringVar(&opt.baseURL, "base-url", defaultBaseURL(), "base URL OCR gateway")
 	fs.StringVar(&opt.model, "model", "ocr", "název modelu")
 	fs.StringVar(&opt.apiKey, "api-key", "", "volitelný Bearer token (když gateway vyžaduje)")
 	fs.IntVar(&opt.concurrency, "concurrency", 1, "počet souběžných requestů (backend zvládá 1)")
